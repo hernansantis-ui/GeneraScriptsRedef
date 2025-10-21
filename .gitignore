@@ -3,3 +3,5 @@ logs/redefinition.log
 DDLS/**
 Utils/__pycache__
 prueba.py
+.python-version
+uv.lock
