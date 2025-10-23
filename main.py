@@ -10,19 +10,19 @@ encriptandolas y comprimiendolas
 from pathlib import Path
 from Utils.validacionConfig import valida_archivo_config
 from Utils.creaScriptsRedef  import inicia_scripts_redefinicion
-from Utils.utilitariosSys   import crea_config_parser
+from Utils.utilitariosSys   import obtiene_datos_logger
 import logging
 
 DIR_PROYECTO = Path.cwd()
 CONFIG_FILE = DIR_PROYECTO/"config"/"redefinition.cfg"
 
-def crea_logger(config):
+def crea_logger(config_logger):
     """ Función para crear el logger de la aplicación
-        - Lee el archivo de configuración para obtener nivel de log y archivo de log
+        - A partir de la tupla config_logger se obtienen log_level y log_file
         - Crea el logger con manejo de archivo y consola
     """
-    nivel = config.get('default','log_level').upper()
-    log_file = config.get('default','log_file')
+    nivel = config_logger[0].upper()
+    log_file = config_logger[1]
 
     logger = logging.getLogger('main')
     file_handler = logging.FileHandler(
@@ -60,10 +60,11 @@ def main():
             - Validar archivo de configuración        
             - Crear los script de redefinición de tablas
     """
-    config = crea_config_parser(CONFIG_FILE)
-    logger = crea_logger(config)
+    config_logger = obtiene_datos_logger(CONFIG_FILE)
+    logger = crea_logger(config_logger)
     logger.info('Iniciamos proceso de generación de scripts')
-    valida_archivo_config(config)
+    config = valida_archivo_config(CONFIG_FILE)
+    exit()
     inicia_scripts_redefinicion(DIR_PROYECTO,config)
 
 if __name__ == "__main__":

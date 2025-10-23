@@ -279,7 +279,6 @@ def agrega_compresion_tabla(sql_dir, archivo_redef):
         logger.critical(f"Error al incorporar compresión en el DDL de tablas: {str(e)}")
         raise SystemError()
 
-
 def agrega_paralelismo(sql_dir,archivo_redef,parallel):
     logger.debug("Agregando sentencias para ejecutar paralelismo en la creacion de los indices")
     archivo_salida = sql_dir /'temporal.sql'

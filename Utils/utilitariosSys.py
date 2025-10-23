@@ -1,6 +1,7 @@
 import sys
 import logging
 from pathlib import Path
+from tomllib import load as toml_load
 logger = logging.getLogger('main.utilitariosSys')
 
 def is_archivo_vacio(archivo):
@@ -14,81 +15,76 @@ def is_archivo_vacio(archivo):
         return False
     return path_archivo.stat().st_size == 0
 
-def crea_config_parser(config_file):
-    """ Crea el parser para leer el archivo de configuración config_file 
-            - Valida que el archivo tenga la sección [default] y las opciones
-              log_level, log_file con valores válidos 
+def obtiene_datos_logger(config_file):
     """
-    import configparser  # import ConfigParser
+    Obtiene los datos desde "redefintion.cfg" para configurar el logger
 
-    opciones_default = ['log_level','log_file']
-    niveles_permitidos = ['DEBUG','INFO','WARNING','ERROR','CRITICAL']  
-    try:
-        config = configparser.ConfigParser()
-        config.read(f'{config_file}')
-        config.BOOLEAN_STATES = {'si':True, 'no':False}
+    """
 
-        #   Validamos la sección [default] y las opciones referentes al logger
-        if config.has_section('default'):
-            for opt in opciones_default:
-                if config.has_option('default',opt):
-                    valor = config.get('default',opt)
-                    if not valor :
-                        raise ValueError(f'Opcion "{opt}" no puede estar vacia en sección [default]')    
-                    if opt == 'log_level' and valor.upper() not in niveles_permitidos:
-                        raise ValueError(f'Opción "log_level" debe ser uno de {niveles_permitidos} en sección [default]')
-            return config
+    # Verificamos la existencia del archivo "config/redefinition.cfg"
+    archivo_cfg = Path(config_file)
+    if not archivo_cfg.is_file():
+        print(f'ERROR: Archivo "{archivo_cfg.name}" no existe')
+        print('CRITICAL: Proceso se detiene')
+        exit()
+    # Varificamos que los parametros log_level y log_file existan sean validos
+
+    # Leemos el archivo usando la libreria "tomllib"
+    with open(archivo_cfg,'rb') as f:
+        configuracion = toml_load(f)
+
+    # Verificamos la existencia de la sección "Logging"
+    seccion_logging = configuracion.get("Logging")
+    if seccion_logging is None:
+        print(f'ERROR: Seccion "Logging" en archivo "{archivo_cfg.name}" no existe')
+        print('CRITICAL: Proceso se detiene')
+        exit()
+
+    # Obtenemos los valores para "log_file" y "log_level"
+    log_level = seccion_logging.get("log_level")
+    log_file = seccion_logging.get("log_file")
+
+    if log_level is None:
+        print(f'ERROR: Parámetro "log_level" no existe')
+        print('CRITICAL: Proceso se detiene')
+        exit()
+    elif log_level not in ['DEBUG','INFO','WARNING','ERROR','CRITICAL']:
+        print(f'ERROR: Parámetro "log_level" con valor incorrecto {log_level}')
+        print('CRITICAL: Proceso se detiene')
+        exit()
+
+    if log_file is None:
+        print(f'ERROR: Parámetro "log_file" no existe')
+        print('CRITICAL: Proceso se detiene')
+        exit()
+    else:
+        archivo_log = Path(log_file)
+        if not archivo_log.parent.is_dir():
+            print(f'ERROR: Directorio "{archivo_log.parent.name}" no existe')
+            print('CRITICAL: Proceso se detiene')
+            exit()
         else:
-            raise ValueError(f'Error: Archivo de configuración {config_file} debe contener la sección [default]')
-    except FileNotFoundError:
-        raise SystemExit(f'Archivo de configuración {config_file} no encontrado')  
-    except Exception as e:          
-        raise SystemExit(f'Error inesperado al leer el archivo de configuración {config_file}: {e}')  
+            return (log_level,log_file)
 
-def get_parametros_default(config): 
-    logger.debug("Obteniendo parámetros por defecto desde el archivo de configuración.")
+def get_parametros_tablas(dict_tabla):
+    logger.debug(f"Obteniendo parámetros para la tabla desde el archivo de configuración.")
     try:
-        log_file = config.get('default','log_file')
-        log_level = config.get('default','log_level').upper()
-        acceso_base = config.getboolean('default','acceso_base')
-        logger.debug(f"Parámetros obtenidos: log_file={log_file}, log_level={log_level}") 
-        return log_file, log_level,acceso_base
-    except Exception as e:
-        logger.critical(f"Error al obtener parámetros por defecto: {str(e)}")
-        sys.exit(1)
-
-def get_parametros_tbs(config,indice):
-    logger.debug("Obteniendo parámetros de tablespaces desde el archivo de configuración.")
-    tablespace = str('')
-    try:
-        habilita = config.getboolean('Tablespaces','habilita_cambio')
-        if habilita and indice:
-            tablespace = config.get('Tablespaces','tablespace_indice')
-        elif habilita and not indice:
-            tablespace = config.get("Tablespaces", "tablespace_tabla")
-        if len(tablespace) == 0:
-            tablespace=None
-        logger.debug(f"Parámetros obtenidos: Habilita Cambio={habilita}, Tablespace Tabla={tablespace},") 
-        return habilita, tablespace 
-    except Exception as e:
-        logger.critical(f"Error al obtener parámetros de tablespaces: {str(e)}")
-        sys.exit(1)         
-
-def get_parametros_tablas(config,opt):
-    logger.debug(f"Obteniendo parámetros para la tabla {opt.upper()} desde el archivo de configuración.")
-    try:
-        esquema = opt.split('.')[0].upper()
-        tabla = opt.split('.')[1].upper()
-        valores = config.get('Tablas',opt)
-        if len(valores) > 0: 
-            columnas = [col.strip() for col in config.get('Tablas',opt).split(',')]
-        else:
-            columnas=[]    
+        for llave,dict_parametros in  dict_tabla.items():
+            tabla = llave.upper()
+            esquema = dict_parametros.get("esquema").upper()
+            dominio = dict_parametros.get("dominio").upper()
+            ts_datos = dict_parametros.get("ts_datos")
+            ts_indices = dict_parametros.get("ts_indices")
+            lista_col = dict_parametros.get("columnas")
+            if lista_col is None:
+                columnas=[]
+            else:    
+                columnas = [col.upper() for col in lista_col]
         logger.debug(f"{esquema}.{tabla}: Columnas a encriptar={columnas}")
-        return esquema, tabla, columnas
+        return dominio,esquema, tabla, columnas,ts_datos,ts_indices
     except Exception as e: 
-        logger.critical(f"Error al obtener parámetros para la tabla {opt}: {str(e)}")
-        sys.exit(1)
+        logger.critical(f"Error al obtener parámetros para la tabla {tabla} {str(e)}")
+        raise SystemExit()
 
 def crea_directorio_SQL(sql_dir, base_dato, esquema, tabla):
     logger.debug(f"Creando directorio para {base_dato=}, {esquema=}, {tabla=}")
@@ -98,4 +94,4 @@ def crea_directorio_SQL(sql_dir, base_dato, esquema, tabla):
         logger.debug(f"Directorio creado: {ruta}")  
     except Exception as e:
         logger.critical(f"Error al crear directorio {ruta}: {str(e)}")
-        sys.exit(1)
+        raise SystemExit()

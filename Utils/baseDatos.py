@@ -4,17 +4,17 @@ import logging
 logger = logging.getLogger('main.baseDdatos')
 
 
-def conecta_db(config):
+def conecta_db(conexion):
     """Función para conectar a la base de datos Oracle usando los parámetros del archivo de configuración."""
     logger.debug("Iniciando conexión a la base de datos.")      
 
     try:
         conecta = oracledb.connect(
-            user=config.get('Database','usuario'),
-            password=config.get('Database','clave'),
-            host=config.get('Database','servidor'),
-            port=config.getint('Database','port'),
-            service_name=config.get('Database','servicio')
+            user=conexion.get('usuario'),
+            password=conexion.get('clave'),
+            host=conexion.get('servidor'),
+            port=conexion.get('port'),
+            service_name=conexion.get('servicio')
         )
         logger.debug("Conexión a la base de datos establecida con éxito.")
         return conecta
@@ -26,8 +26,8 @@ def conecta_db(config):
         logger.critical(f"Error inesperado al conectar a la base de datos: {str(e)}")
         sys.exit(1) 
 
-def crea_script_tabla_from_db(config,esquema, tabla, archivo_salida):
-    conexion = conecta_db(config)
+def crea_script_tabla_from_db(conexion_db,esquema, tabla, archivo_salida):
+    conexion = conecta_db(conexion_db)
     cursor = conexion.cursor()
     cursor.execute(
         """ 
@@ -82,9 +82,8 @@ def obtener_lista_indices(conexion,esquema,tabla):
     lista = [l[0] for l in resultado]
     return lista
 
-def crea_script_indices_from_db(config, esquema, tabla, archivo_salida):
-    conexion = conecta_db(config)
-    parallel = config.getint('Tablespaces','paralelo')
+def crea_script_indices_from_db(conexion_db, parallel,esquema, tabla, archivo_salida):
+    conexion = conecta_db(conexion_db)
     cursor = conexion.cursor()
     cursor.execute(
         """ 
