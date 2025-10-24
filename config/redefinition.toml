@@ -71,7 +71,7 @@ TABLA_PRUEBA.dominio = "Bdot"
 TABLA_PRUEBA.ts_datos ="BDOT_M_DATA2"
 TABLA_PRUEBA.ts_indices ="BDOT_M_INDX"
 
-[[Tablas]]
-SNP_LSCHEMA.esquema = "DEV_ODI_REPO"
-SNP_LSCHEMA.dominio = "BDOT"
-SNP_LSCHEMA.ts_datos= "SYSTEM"
+# [[Tablas]]
+# SNP_LSCHEMA.esquema = "DEV_ODI_REPO"
+# SNP_LSCHEMA.dominio = "BDOT"
+# SNP_LSCHEMA.ts_datos= "SYSTEM"

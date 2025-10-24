@@ -14,7 +14,7 @@ from Utils.utilitariosSys   import obtiene_datos_logger
 import logging
 
 DIR_PROYECTO = Path.cwd()
-CONFIG_FILE = DIR_PROYECTO/"config"/"redefinition.cfg"
+CONFIG_FILE = DIR_PROYECTO/"config"/"redefinition.toml"
 
 def crea_logger(config_logger):
     """ Función para crear el logger de la aplicación
@@ -64,7 +64,6 @@ def main():
     logger = crea_logger(config_logger)
     logger.info('Iniciamos proceso de generación de scripts')
     config = valida_archivo_config(CONFIG_FILE)
-    exit()
     inicia_scripts_redefinicion(DIR_PROYECTO,config)
 
 if __name__ == "__main__":

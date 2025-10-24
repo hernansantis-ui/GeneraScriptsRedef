@@ -86,10 +86,10 @@ def get_parametros_tablas(dict_tabla):
         logger.critical(f"Error al obtener parámetros para la tabla {tabla} {str(e)}")
         raise SystemExit()
 
-def crea_directorio_SQL(sql_dir, base_dato, esquema, tabla):
-    logger.debug(f"Creando directorio para {base_dato=}, {esquema=}, {tabla=}")
+def crea_directorio_SQL(sql_dir, dominio, esquema, tabla):
+    logger.debug(f"Creando directorio para {dominio = } - {esquema = } - {tabla = }")
     try:
-        ruta = sql_dir / base_dato / esquema / tabla
+        ruta = sql_dir / dominio / esquema / tabla
         ruta.mkdir(parents=True, exist_ok=True)
         logger.debug(f"Directorio creado: {ruta}")  
     except Exception as e:

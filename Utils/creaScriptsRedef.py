@@ -20,6 +20,8 @@ from Utils.utilitariosSys        import (
                                 get_parametros_tablas,
                                 is_archivo_vacio,
                                )
+from pathlib import Path
+from tqdm import tqdm
 import logging
 logger = logging.getLogger('main.creaScripts')
 
@@ -118,7 +120,7 @@ def crea_script_redef_general(template,archivo_script,esquema,tabla,parallel):
         archivo.write(texto)
 
 
-def crea_scripts_redefinicion(dir_proyecto,sql_dir,config,dominio,esquema,tabla,columnas,ts_datos):      
+def crea_scripts_redefinicion(dir_proyecto,sql_dir,config,dominio,esquema,tabla,columnas,ts_datos,ts_indices):      
     """ Función para crear los scripts de redefinición de tablas los DDL's de las tablas
         - Crear scripts de redefinición por cada tabla desde DDL
     """
@@ -173,7 +175,7 @@ def crea_scripts_redefinicion(dir_proyecto,sql_dir,config,dominio,esquema,tabla,
                 logger.debug(f"Archivo {archivo_script}")
                 crea_script_redef_general(template,archivo_script,esquema,tabla,parallel)
     except Exception as e:
-        logger.critical(f'Error inesperado al crear los scripts de redefinición {archivo_script} : {e}')
+        logger.critical(f'Error inesperado al crear los scripts de redefinición {Path(archivo_script).name} : {e}')
         raise SystemExit()  
     else:
         logger.debug(f'Scripts de redefinición creados ')
@@ -188,11 +190,12 @@ def inicia_scripts_redefinicion(dir_proyecto,config):
     """
     SQL_DIR = dir_proyecto /'SQL'
     logger.debug("Inicio del proceso de creación de scripts para redefinición de tablas")
-    dict_tablas = config.get('Tablas')
-    for dict_tabla in dict_tablas:
+    seccion_tablas = config.get('Tablas')
+    for dict_tabla in seccion_tablas:
         dominio,esquema,tabla,columnas,ts_datos,ts_indices = get_parametros_tablas(dict_tabla) 
-        logger.debug(f"Procesando tabla {esquema}.{tabla} columnas a encriptar {columnas}") 
-        logger.debug(f"{dominio = } - {ts_datos = } - {ts_indices = }") 
+        logger.debug(f'{dominio = }{esquema = } - {tabla = }')
+        logger.debug(f'{ts_datos = } - {ts_indices = }') 
+        logger.debug(f'{columnas = }')  
         # Creamos la estructura de directorios  por sid, esquema y tabla
         crea_directorio_SQL(SQL_DIR,dominio,esquema, tabla)  
         # Creamos los scripts de redefinición

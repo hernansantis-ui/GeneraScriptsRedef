@@ -117,8 +117,11 @@ def separa_ddl_tabla(ddls_dir,esquema, tabla, archivo_salida):
                     es_ddl_tabla = False
                 if es_ddl_tabla:
                     archivo.write(linea+'\n')
+    except FileNotFoundError:
+        logger.critical(f'Archivo {archivo_entrada.name} de la tabla {tabla} no encontrado')
+        raise SystemExit()                    
     except Exception as e:
-        logger.critical(f'Error inesperado en procesamiento tabla {archivo_entrada}: {e}')
+        logger.critical(f'Error inesperado en procesamiento tabla {tabla}: \n\t {e}')
         raise SystemExit()  
     else:
         logger.debug(f'DDL de la tabla {tabla} y DDL de los índices separados correctamente en archivos distintos') 
