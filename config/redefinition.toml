@@ -59,17 +59,24 @@ servicio= "ORA121"
 #   ts_indices:   Se utiliza sólo si se desea cambiar los indices de tablespace
 # 
 
-[[Tablas]]
-SPG_TRAN_TBK.columnas = ["TTBK_NRO_TARJ"]
-SPG_TRAN_TBK.esquema = "servipag"
-SPG_TRAN_TBK.dominio = "gest"
+# [[Tablas]]
+# ADQ_CUOTAS.columnas=["TRX_TARJ_NRO"]
+# ADQ_CUOTAS.esquema="bdot_m"
+# ADQ_CUOTAS.dominio="bdot"
+# ADQ_CUOTAS.ts_datos="bdot_m_data2"
+# ADQ_CUOTAS.ts_indices="bdot_m_indx"
 
 [[Tablas]]
-TABLA_PRUEBA.columnas = ["LSCHEMA_NAME" , "EXT_VERSION", "I_TGT_DB_LS"]
-TABLA_PRUEBA.esquema = "DEV_ODI_REPO"
-TABLA_PRUEBA.dominio = "Bdot"
-TABLA_PRUEBA.ts_datos ="BDOT_M_DATA2"
-TABLA_PRUEBA.ts_indices ="BDOT_M_INDX"
+PRM_TARJETAS.columnas=["TARJ_NUMERO_TARJ"]
+PRM_TARJETAS.esquema="promo"
+PRM_TARJETAS.dominio="bdot"
+
+# [[Tablas]]
+# TABLA_PRUEBA.columnas = ["LSCHEMA_NAME" , "EXT_VERSION", "I_TGT_DB_LS"]
+# TABLA_PRUEBA.esquema = "DEV_ODI_REPO"
+# TABLA_PRUEBA.dominio = "Bdot"
+# TABLA_PRUEBA.ts_datos ="BDOT_M_DATA2"
+# TABLA_PRUEBA.ts_indices ="BDOT_M_INDX"
 
 # [[Tablas]]
 # SNP_LSCHEMA.esquema = "DEV_ODI_REPO"

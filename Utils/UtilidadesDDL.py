@@ -147,7 +147,7 @@ def reemplaza_tabs_comillas(sql_dir,esquema, tabla, archivo_redef):
     logger.debug(f'Tab y comillas reemplazados por espacios en el archivo {archivo_redef} correctamente')
 
 def cambia_tablespace(sql_dir,archivo_redef, tablespace):
-    logger.debug(f"Cambiando tablespace a {tablespace} en el DDL del objeto.")
+    logger.debug(f"Cambiando tablespace a {tablespace.upper()} en el DDL del objeto.")
     #   Buscamos la palabra TABLESPACE y cambiamos el tablespace por el indicado
     archivo_salida =  sql_dir/"temporal.sql"   
     try:
@@ -160,7 +160,7 @@ def cambia_tablespace(sql_dir,archivo_redef, tablespace):
                 match = re.search(patron, linea)
                 if match :
                     linea_old = match.group()
-                    linea = linea.replace(linea_old, f"TABLESPACE {tablespace}")
+                    linea = linea.replace(linea_old, f"TABLESPACE {tablespace.upper()}")
                 archivo.write(linea+'\n')
         archivo_redef.unlink() 
         archivo_salida.rename(archivo_redef)
@@ -178,7 +178,7 @@ def encripta_columnas(sql_dir,archivo_redef,columnas):
         with open(archivo_salida,'w') as archivo: 
             for linea in lineas_archivo:
                 for col in columnas:
-                    patron = rf"^{col}\s*(VARCHAR2|NUMBER).*\(\d+(,.*\d+|.*CHAR.*|.*BYTE.*)*\)"
+                    patron = rf"^{col.upper()}\s*(VARCHAR2|NUMBER).*\(\d+(,.*\d+|.*CHAR.*|.*BYTE.*)*\)"
                     match = re.search(patron, linea)
                     if match:
                         grupo = match.group(0)
@@ -239,7 +239,7 @@ def agrega_compresion_indice(sql_dir,archivo_redef):
                     case s if (match_obj := re.search(r"\s*CREATE\s*INDEX.*",s)):
                         fin_bloque = False
                         comprimir = True  
-                    case s if (match_obj := re.search(r'.*NOPARALLEL;', s)):
+                    case s if (match_obj := re.search(r'.*\w;', s)):
                         if not fin_bloque:
                             unique_index = False
                             fin_bloque = True
