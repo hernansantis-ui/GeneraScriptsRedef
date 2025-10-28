@@ -178,7 +178,7 @@ def encripta_columnas(sql_dir,archivo_redef,columnas):
         with open(archivo_salida,'w') as archivo: 
             for linea in lineas_archivo:
                 for col in columnas:
-                    patron = rf"^{col.upper()}\s*(VARCHAR2|NUMBER).*\(\d+(,.*\d+|.*CHAR.*|.*BYTE.*)*\)"
+                    patron = rf"^{col.upper()}\s*(VARCHAR2|NUMBER)\s*(\(\d+(,.*\d+|.*CHAR.*|.*BYTE.*)*\))*"
                     match = re.search(patron, linea)
                     if match:
                         grupo = match.group(0)

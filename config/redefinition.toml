@@ -59,17 +59,17 @@ servicio= "ORA121"
 #   ts_indices:   Se utiliza sólo si se desea cambiar los indices de tablespace
 # 
 
-# [[Tablas]]
-# ADQ_CUOTAS.columnas=["TRX_TARJ_NRO"]
-# ADQ_CUOTAS.esquema="bdot_m"
-# ADQ_CUOTAS.dominio="bdot"
-# ADQ_CUOTAS.ts_datos="bdot_m_data2"
-# ADQ_CUOTAS.ts_indices="bdot_m_indx"
+[[Tablas]]
+ADQ_CUOTAS.columnas=["TRX_TARJ_NRO"]
+ADQ_CUOTAS.esquema="bdot_m"
+ADQ_CUOTAS.dominio="bdot"
+ADQ_CUOTAS.ts_datos="bdot_m_data2"
+ADQ_CUOTAS.ts_indices="bdot_m_indx"
 
 [[Tablas]]
-PRM_TARJETAS.columnas=["TARJ_NUMERO_TARJ"]
-PRM_TARJETAS.esquema="promo"
-PRM_TARJETAS.dominio="bdot"
+TXS_TMP_SALDOS_BKP.columnas=["TMSA_TARJETA"]
+TXS_TMP_SALDOS_BKP.esquema="SPENDIENTES"
+TXS_TMP_SALDOS_BKP.dominio="GEST"
 
 # [[Tablas]]
 # TABLA_PRUEBA.columnas = ["LSCHEMA_NAME" , "EXT_VERSION", "I_TGT_DB_LS"]
