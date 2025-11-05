@@ -23,7 +23,7 @@ BEGIN
       DBMS_OUTPUT.PUT_LINE('Proceos COPY DEPENDANTS TABLA con '||num_errors||' error(es)' );
       DBMS_OUTPUT.PUT_LINE('Finalización: ' || TO_CHAR(SYSDATE,'YYYY/MM/DD  HH24:MI:SS'));
       DBMS_OUTPUT.PUT_LINE('Ejecutar para verificar errores, columns err_no debe ser nula ');
-      DBMS_OUTPUT('****** select object_name, base_table_name,err_no, ddl_txt from DBA_REDEFINITION_ERRORS;');
+      DBMS_OUTPUT.PUT_LINE('****** select object_name, base_table_name,err_no, ddl_txt from DBA_REDEFINITION_ERRORS;');
       DBMS_OUTPUT.NEW_LINE;
   else
       DBMS_OUTPUT.PUT_LINE('Proceso COPY DEPENDANTS TABLA : OK' );

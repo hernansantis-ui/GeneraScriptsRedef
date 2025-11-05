@@ -81,7 +81,7 @@ begin
     execute immediate 'RENAME  ESQUEMA.TABLA TO TMP_TABLA';
     execute immediate 'RENAME ESQUEMA.I_TABLA TO TABLA';
 -- Borramos la tabla TMP_TABLA
-    execute immediate 'DROP TABLE TMP_TABLA CASCADE CONSTRAINTS PURGE';
+    execute immediate 'DROP TABLE ESQUEMA.TMP_TABLA CASCADE CONSTRAINTS PURGE';
 
 exception
     when others then 
