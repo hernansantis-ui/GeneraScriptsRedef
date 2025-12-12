@@ -64,7 +64,9 @@ begin
         execute immediate sqlstmnt;
         
     end loop;    
-    for i in (select constraint_name from all_constraints where table_name='I_TABLA' and owner='ESQUEMA')
+    for i in (select constraint_name 
+              from all_constraints 
+              where table_name='I_TABLA' and owner='ESQUEMA' and constraint_name like 'TMP$$%')
     loop
         nombre_old := i.constraint_name;
         nombre_new := substr(substr(nombre_old,7),1,length(substr(nombre_old,7))-1);
